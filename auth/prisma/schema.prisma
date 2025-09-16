@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int         @id @default(autoincrement())
+  name     String
+  email    String      @unique
+  password String
+  role     String
+  Popups   PopupView[]
+  profilePicture String?
+}
+
+model Product {
+  id        Int             @id @default(autoincrement())
+  name      String
+  stock     Int
+  buyPrice  Float
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  Updates   ProductUpdate[]
+}
+
+model ProductUpdate {
+  id        Int         @id @default(autoincrement())
+  productId Int
+  product   Product     @relation(fields: [productId], references: [id])
+  stock     Int
+  createdAt DateTime    @default(now())
+  isNew     Boolean     @default(false)
+  views     PopupView[]
+}
+
+model PopupView {
+  id       Int           @id @default(autoincrement())
+  userId   Int
+  user     User          @relation(fields: [userId], references: [id])
+  updateId Int
+  update   ProductUpdate @relation(fields: [updateId], references: [id])
+  dontShow Boolean       @default(false)
+  createdAt DateTime      @default(now())
+}

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Rubik";
+  src: url("./assets/font/Rubik.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Telegraf";
+  src: url("./assets/font/Telegraf.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+  font-family: "Rubik";
+}
+
+.font-rubik {
+  font-family: "Rubik";
+}
+
+.font-telegraf {
+  font-family: "Telegraf";
+}
+
+.gradient-main {
+  background: linear-gradient(to right, #cee0ff, #dbbbff);
+}
